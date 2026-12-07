@@ -81,6 +81,8 @@ Published 2.5.0 has real numeric Mac and DEB metadata but lacks portable sidecar
 
 Historical V2 releases used display names `Name Everything Better V2_0`, `V2_1`, `V2_2`, `V2_3`, `V2_4` and `V2_5`. The Mac bundle identifier stays `com.nameeverythingbetter.desktop`. Sweet Suite should recognize these display-name aliases and legacy NSIS/DEB identities derived from them (`name-everything-better-v2-0` through `name-everything-better-v2-5`). Older versioned identities may coexist. The 2.5.0-to-current Windows upgrade is explicitly tested; this integration does not uninstall separately identified historical packages.
 
+On Linux, older differently named V2_0 through V2_4 DEBs may conflict over the shared executable path and require removing the old package before installing the current one. No automatic cross-identity migration is claimed. The current V2_5 DEB identity is retained, so future releases upgrade that package normally.
+
 ### Publish a desktop release
 
 1. Update `desktop/release.json`, run the sync script, and commit the derived files. Keep identifiers and productName unchanged.
@@ -91,3 +93,5 @@ Historical V2 releases used display names `Name Everything Better V2_0`, `V2_1`,
 6. Confirm the live root manifest matches the committed JSON. Full package observations and tested upgrade evidence are retained in the audit JSON and workflow artifacts. A failed platform audit blocks manifest publication; never fill missing records with guessed versions or checksums.
 
 Older installer bytes, URLs, and tags are preserved. Per-record versions allow future platforms and installer formats to release independently. Existing package identities are frozen; installing a newer release over V2_5 replaces that identity rather than introducing V2_6.
+
+If a hosted runner is unavailable, the same auditor can run on an available native machine: `SWEET_SUITE_TAG=desktop-vX.Y.Z node desktop/sweet-suite-release.mjs audit macos /tmp/suite-reports/macos.json` (use the matching OS). Collect the three native reports in one directory, then run `node desktop/sweet-suite-release.mjs publish /tmp/suite-reports sweet-suite-release.json desktop/release-audits/desktop-vX.Y.Z.json`. This still checks public URLs, final hashes, latest tuples and package observations; it does not permit guessed records. Commit the generated files and dispatch Pages manually. Record which native checks ran locally versus CI.
