@@ -37,7 +37,7 @@ Install-App $Installer
 $installed = Get-App
 if ($installed.PSPath -ne $beforeKey -or $installed.InstallLocation.Trim('"') -ne $beforeLocation) { throw 'Upgrade changed installer identity or installation directory.' }
 if ($installed.DisplayVersion -ne $Version) { throw 'Uninstall DisplayVersion differs from the release version.' }
-$exe = Join-Path $installed.InstallLocation.Trim('"') 'name-everything-better.exe'
+$exe = Join-Path ($installed.InstallLocation.Trim('"')) 'name-everything-better.exe'
 $info = (Get-Item -LiteralPath $exe).VersionInfo
 if ($info.ProductVersion -notmatch ('^' + [regex]::Escape($Version) + '(\.0)?$')) { throw "Incorrect executable ProductVersion: $($info.ProductVersion)" }
 if ($info.FileVersion -notmatch ('^' + [regex]::Escape($Version) + '(\.0)?$')) { throw "Incorrect executable FileVersion: $($info.FileVersion)" }

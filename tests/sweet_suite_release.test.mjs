@@ -1,12 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {releaseVersion, syncVersion, validVersion} from '../desktop/sync-version.mjs';
+import {readFile, mkdtemp, writeFile, rm} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {releaseVersion, syncVersion, validVersion, normalizedText} from '../desktop/sync-version.mjs';
 import {assetKind, tagVersion, compareVersions, validateManifest, mergeManifests} from '../desktop/sweet-suite-release.mjs';
 
 const record = (version = '2.6.0', overrides = {}) => ({version, os: 'windows', arch: 'x64', format: 'exe',
   url: `https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v${version}/Name.Everything.Better.V2_5_${version}_x64-setup.exe`, sha256: 'a'.repeat(64), ...overrides});
 const manifest = downloads => ({schemaVersion: 1, appId: 'nameeverythingbetter', name: 'Name Everything Better', downloads});
+
+test('version and manifest CLI checks execute on Windows and tolerate checkout CRLF', async () => {
+  assert.equal(normalizedText('{\r\n  "version": "2.6.0"\r\n}\r\n'), '{\n  "version": "2.6.0"\n}\n');
+  const version = spawnSync(process.execPath, [fileURLToPath(new URL('../desktop/sync-version.mjs', import.meta.url)), '--check'], {encoding: 'utf8'});
+  assert.equal(version.status, 0, version.stderr);
+  assert(version.stdout.includes('package versions verified'));
+  const dir = await mkdtemp(join(tmpdir(), 'neb-suite-cli-'));
+  try {
+    const path = join(dir, 'invalid-manifest.json'); await writeFile(path, '{}');
+    const invalid = spawnSync(process.execPath, [fileURLToPath(new URL('../desktop/sweet-suite-release.mjs', import.meta.url)), 'validate', path], {encoding: 'utf8'});
+    assert.notEqual(invalid.status, 0, 'A no-op CLI guard must not silently accept an invalid manifest.');
+  } finally {await rm(dir, {recursive: true, force: true});}
+});
 
 test('canonical version derives all package versions without changing installed identities', async () => {
   const release = await syncVersion({check: true});

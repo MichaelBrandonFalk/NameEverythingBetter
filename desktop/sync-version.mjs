@@ -3,6 +3,12 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 
 const root = new URL('./', import.meta.url);
+export const normalizedText = (text) => text.replace(/\r\n/g, '\n');
+export function isEntryPoint(url, path = process.argv[1]) {
+  if (!path) return false;
+  const entry = pathToFileURL(resolve(path)).href;
+  return process.platform === 'win32' ? url.toLowerCase() === entry.toLowerCase() : url === entry;
+}
 export const validVersion = (value) => typeof value === 'string' && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value) && value !== '0.0.0';
 export async function releaseVersion() {
   const release = JSON.parse(await readFile(new URL('release.json', root), 'utf8'));
@@ -21,7 +27,7 @@ export async function syncVersion({check = false} = {}) {
     value.version = release.version;
     if (path === 'package-lock.json') value.packages[''].version = release.version;
     if (path.endsWith('tauri.conf.json') && (value.identifier !== release.identifier || value.productName !== release.productName)) throw new Error('Do not change the existing installer identity.');
-    if (json(value) !== before) {
+    if (json(value) !== normalizedText(before)) {
       if (check) throw new Error(`Run node desktop/sync-version.mjs: ${path} is out of sync.`);
       await writeFile(url, json(value));
     }
@@ -39,14 +45,14 @@ export async function syncVersion({check = false} = {}) {
   const url = new URL('app-version.json', root);
   const contents = json({appId: release.appId, version: release.version});
   const before = await readFile(url, 'utf8').catch(error => {if (error.code !== 'ENOENT') throw error; return '';});
-  if (before !== contents) {
+  if (normalizedText(before) !== contents) {
     if (check) throw new Error('app-version.json is out of sync with release.json.');
     await writeFile(url, contents);
   }
   return release;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isEntryPoint(import.meta.url)) {
   const release = await syncVersion({check: process.argv.includes('--check')});
   console.log(`${release.appId} ${release.version}: package versions ${process.argv.includes('--check') ? 'verified' : 'synchronized'}.`);
 }

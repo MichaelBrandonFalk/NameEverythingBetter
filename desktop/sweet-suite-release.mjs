@@ -3,8 +3,8 @@ import {mkdir, readFile, readdir, writeFile, mkdtemp, rm} from 'node:fs/promises
 import {execFileSync, spawnSync} from 'node:child_process';
 import {join, resolve, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
-import {fileURLToPath, pathToFileURL} from 'node:url';
-import {validVersion} from './sync-version.mjs';
+import {fileURLToPath} from 'node:url';
+import {validVersion, isEntryPoint} from './sync-version.mjs';
 
 const REPO = 'MichaelBrandonFalk/NameEverythingBetter';
 const PRODUCT = 'Name Everything Better V2_5';
@@ -230,7 +230,8 @@ export async function publishManifest(reportsDir, output, evidenceFile) {
   for (const report of reports) {
     requireValue(report.verified === true && report.appId === APP_ID && Array.isArray(report.evidence), 'Unverified audit report.');
     for (const entry of report.evidence) {
-      requireValue(entry.record.os === report.os && entry.observed.version === entry.record.version && tagVersion(report.tag) === entry.record.version, 'Audit evidence does not match manifest record.');
+      requireValue(entry.record.os === report.os && entry.observed.version === entry.record.version && entry.observed.arch === entry.record.arch
+        && tagVersion(report.tag) === entry.record.version, 'Audit evidence does not match manifest record.');
       incoming.push(entry.record);
     }
   }
@@ -246,7 +247,7 @@ export async function publishManifest(reportsDir, output, evidenceFile) {
   await writeJson(output, manifest); return manifest;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isEntryPoint(import.meta.url)) {
   const [command, a, b, c] = process.argv.slice(2);
   if (command === 'audit') await audit(process.env.SWEET_SUITE_TAG, a, b);
   else if (command === 'built') await verifyBuilt(a, b, c);
