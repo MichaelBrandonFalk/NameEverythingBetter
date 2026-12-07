@@ -1,0 +1,134 @@
+{
+  "appId": "nameeverythingbetter",
+  "verifiedAt": "2026-12-07T22:39:36.456Z",
+  "reports": [
+    {
+      "appId": "nameeverythingbetter",
+      "tag": "desktop-v2.6.0",
+      "verified": true,
+      "os": "linux",
+      "verifiedAt": "2026-12-07T22:36:37.075Z",
+      "evidence": [
+        {
+          "record": {
+            "version": "2.6.0",
+            "os": "linux",
+            "arch": "x64",
+            "format": "appimage",
+            "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_2.6.0_amd64.AppImage",
+            "sha256": "53a990318c27b95a961102f087ac71d438b038aa3e4ddccbb4c3cb7a13cead2e"
+          },
+          "filename": "Name.Everything.Better.V2_5_2.6.0_amd64.AppImage",
+          "size": 83216888,
+          "observed": {
+            "arch": "x64",
+            "version": "2.6.0",
+            "executable": "squashfs-root/usr/bin/name-everything-better",
+            "sidecar": "squashfs-root/usr/bin/app-version.json"
+          }
+        },
+        {
+          "record": {
+            "version": "2.6.0",
+            "os": "linux",
+            "arch": "x64",
+            "format": "deb",
+            "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_2.6.0_amd64.deb",
+            "sha256": "a083d9a93272a1850887e91a2faccc5ad396196a3e5897219f94b1121a6df31a"
+          },
+          "filename": "Name.Everything.Better.V2_5_2.6.0_amd64.deb",
+          "size": 5041110,
+          "observed": {
+            "arch": "x64",
+            "version": "2.6.0",
+            "package": "name-everything-better-v2-5",
+            "architecture": "amd64",
+            "executable": "/usr/bin/name-everything-better"
+          }
+        }
+      ]
+    },
+    {
+      "appId": "nameeverythingbetter",
+      "tag": "desktop-v2.6.0",
+      "verified": true,
+      "os": "macos",
+      "verifiedAt": "2026-12-07T22:37:21.381Z",
+      "evidence": [
+        {
+          "record": {
+            "version": "2.6.0",
+            "os": "macos",
+            "arch": "arm64",
+            "format": "dmg",
+            "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_2.6.0_aarch64.dmg",
+            "sha256": "84ac2cd9acb8e6cf2920f41ff46b237c7f5ab496d4bed2e325ed95aaa4072795"
+          },
+          "filename": "Name.Everything.Better.V2_5_2.6.0_aarch64.dmg",
+          "size": 5497205,
+          "observed": {
+            "arch": "arm64",
+            "version": "2.6.0",
+            "bundleIdentifier": "com.nameeverythingbetter.desktop",
+            "displayName": "Name Everything Better V2_5",
+            "executable": "Contents/MacOS/name-everything-better",
+            "sidecar": "Contents/MacOS/app-version.json"
+          }
+        },
+        {
+          "record": {
+            "version": "2.6.0",
+            "os": "macos",
+            "arch": "arm64",
+            "format": "tar.gz",
+            "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_aarch64.app.tar.gz",
+            "sha256": "7544d6a075d425150689b22db58aae299af6b93e689343acf4cea93e1023155d"
+          },
+          "filename": "Name.Everything.Better.V2_5_aarch64.app.tar.gz",
+          "size": 4410337,
+          "observed": {
+            "arch": "arm64",
+            "version": "2.6.0",
+            "bundleIdentifier": "com.nameeverythingbetter.desktop",
+            "displayName": "Name Everything Better V2_5",
+            "executable": "Contents/MacOS/name-everything-better",
+            "sidecar": "Contents/MacOS/app-version.json"
+          }
+        }
+      ]
+    },
+    {
+      "appId": "nameeverythingbetter",
+      "tag": "desktop-v2.6.0",
+      "verified": true,
+      "os": "windows",
+      "verifiedAt": "2026-12-07T22:36:44.078Z",
+      "evidence": [
+        {
+          "record": {
+            "version": "2.6.0",
+            "os": "windows",
+            "arch": "x64",
+            "format": "exe",
+            "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_2.6.0_x64-setup.exe",
+            "sha256": "1d1252b3a18f27feaf78537972c1e3194f075eda6ba3f9ceac9f1aabacf54b42"
+          },
+          "filename": "Name.Everything.Better.V2_5_2.6.0_x64-setup.exe",
+          "size": 2349320,
+          "observed": {
+            "installLocation": "C:\\Users\\runneradmin\\AppData\\Local\\Name Everything Better V2_5",
+            "arch": "x64",
+            "displayName": "Name Everything Better V2_5",
+            "upgradePreservedIdentity": true,
+            "registryKey": "Microsoft.PowerShell.Core\\Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Name Everything Better V2_5",
+            "version": "2.6.0",
+            "baselineVersion": "2.5.0",
+            "executable": "name-everything-better.exe",
+            "fileVersion": "2.6.0",
+            "productVersion": "2.6.0"
+          }
+        }
+      ]
+    }
+  ]
+}

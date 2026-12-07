@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "appId": "nameeverythingbetter",
+  "name": "Name Everything Better",
+  "downloads": [
+    {
+      "version": "2.6.0",
+      "os": "linux",
+      "arch": "x64",
+      "format": "appimage",
+      "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_2.6.0_amd64.AppImage",
+      "sha256": "53a990318c27b95a961102f087ac71d438b038aa3e4ddccbb4c3cb7a13cead2e"
+    },
+    {
+      "version": "2.6.0",
+      "os": "linux",
+      "arch": "x64",
+      "format": "deb",
+      "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_2.6.0_amd64.deb",
+      "sha256": "a083d9a93272a1850887e91a2faccc5ad396196a3e5897219f94b1121a6df31a"
+    },
+    {
+      "version": "2.6.0",
+      "os": "macos",
+      "arch": "arm64",
+      "format": "dmg",
+      "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_2.6.0_aarch64.dmg",
+      "sha256": "84ac2cd9acb8e6cf2920f41ff46b237c7f5ab496d4bed2e325ed95aaa4072795"
+    },
+    {
+      "version": "2.6.0",
+      "os": "macos",
+      "arch": "arm64",
+      "format": "tar.gz",
+      "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_aarch64.app.tar.gz",
+      "sha256": "7544d6a075d425150689b22db58aae299af6b93e689343acf4cea93e1023155d"
+    },
+    {
+      "version": "2.6.0",
+      "os": "windows",
+      "arch": "x64",
+      "format": "exe",
+      "url": "https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/download/desktop-v2.6.0/Name.Everything.Better.V2_5_2.6.0_x64-setup.exe",
+      "sha256": "1d1252b3a18f27feaf78537972c1e3194f075eda6ba3f9ceac9f1aabacf54b42"
+    }
+  ]
+}
