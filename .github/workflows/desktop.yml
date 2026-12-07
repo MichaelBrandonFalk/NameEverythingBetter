@@ -13,10 +13,13 @@ jobs:
         include:
           - os: windows-latest
             bundles: nsis
+            audit_os: windows
           - os: ubuntu-22.04
             bundles: deb,appimage
+            audit_os: linux
           - os: macos-latest
             bundles: app,dmg
+            audit_os: macos
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -35,10 +38,14 @@ jobs:
         run: npm ci
       - name: Test naming and spreadsheet rules
         run: node --test tests/naming_profiles.test.mjs tests/vertical_episodes.test.mjs tests/profile_rules_text.test.mjs tests/channel_configuration.test.mjs tests/default_profile_export.test.mjs tests/spanish_language_code.test.mjs tests/virtual_screening_art.test.mjs
+      - name: Verify canonical version and release tooling
+        run: |
+          node desktop/sync-version.mjs --check
+          node --test tests/sweet_suite_release.test.mjs
       - name: Read app version
         id: version
         working-directory: desktop
-        run: node -e "const fs=require('fs');const version=JSON.parse(fs.readFileSync('src-tauri/tauri.conf.json')).version;fs.appendFileSync(process.env.GITHUB_OUTPUT,'version='+version+'\n');"
+        run: node -e "const fs=require('fs');const version=JSON.parse(fs.readFileSync('release.json')).version;if(process.env.GITHUB_REF_TYPE==='tag'&&process.env.GITHUB_REF_NAME!=='desktop-v'+version)throw Error('Tag differs from canonical desktop version');fs.appendFileSync(process.env.GITHUB_OUTPUT,'version='+version+'\n');"
       - name: Preserve published releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -63,6 +70,14 @@ jobs:
           releaseDraft: true
           prerelease: false
           args: --bundles ${{ matrix.bundles }}
+      - name: Verify built or installed metadata and portable sidecars
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node desktop/sweet-suite-release.mjs built ${{ matrix.audit_os }} desktop/src-tauri/target/release/bundle suite-built-audit/${{ matrix.audit_os }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: suite-built-audit-${{ matrix.audit_os }}
+          path: suite-built-audit/${{ matrix.audit_os }}.json
       - name: Linux startup check
         if: runner.os == 'Linux'
         working-directory: desktop

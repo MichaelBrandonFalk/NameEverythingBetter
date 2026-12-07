@@ -1,5 +1,7 @@
 import { mkdir, copyFile, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { syncVersion } from './sync-version.mjs';
+const release = await syncVersion({check: true});
 const here = new URL('./', import.meta.url);
 const output = new URL('./site/', here);
 await rm(output, { recursive: true, force: true });
@@ -12,7 +14,7 @@ for (const file of files) {
 }
 for (const file of files.filter((file) => file.endsWith('.html'))) {
   let html = await readFile(new URL(file, output), 'utf8');
-  html = html.replace('Browser Edition', 'Desktop Edition V2.5')
+  html = html.replace('Browser Edition', `Desktop Edition V${release.version}`)
     .replaceAll('href="downloads/', 'href="https://michaelbrandonfalk.github.io/NameEverythingBetter/downloads/');
   if (file === 'conventions.html') html = html.replace('</body>', '<script type="module" src="desktop_bridge.mjs"></script></body>');
   await writeFile(new URL(file, output), html);

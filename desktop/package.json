@@ -1,11 +1,13 @@
 {
   "name": "name-everything-better-desktop",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "private": true,
   "scripts": {
     "prepare-site": "node prepare.mjs",
     "tauri": "tauri",
-    "build": "tauri build"
+    "build": "node sync-version.mjs && tauri build",
+    "version:sync": "node sync-version.mjs",
+    "version:check": "node sync-version.mjs --check"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0"

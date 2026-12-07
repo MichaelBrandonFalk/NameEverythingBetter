@@ -4,10 +4,10 @@ The V2 desktop apps package the same Movies and Captions, Art and profile editor
 
 ## Downloads
 
-Installers are published on the [V2 release page](https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/tag/desktop-v2.5.0).
+Installers are published on the [latest desktop release page](https://github.com/MichaelBrandonFalk/NameEverythingBetter/releases/latest).
 
 - Windows 10/11, 64-bit: download the setup.exe installer. It installs Microsoft WebView2 if needed; this first-time runtime installation may require an internet connection.
-- Linux Mint 21/22, 64-bit: download the .deb package and open it with the package installer. Alternatively, run `sudo apt install ./Name.Everything.Better.V2_5_2.5.0_amd64.deb` from the folder containing the download. This installs the required GTK/WebKit packages.
+- Linux Mint 21/22, 64-bit: download the .deb package and open it with the package installer. Alternatively, run `sudo apt install ./<downloaded-file>.deb` from the folder containing the download. This installs the required GTK/WebKit packages.
 - Linux portable option: download the .AppImage, allow executing it in Properties > Permissions, and launch it. Mint may need libfuse2 and libwebkit2gtk-4.1-0 installed. If the AppImage will not launch, use the DEB package.
 - macOS: download the .dmg. The V2 app has a separate versioned name from the older Mac app.
 
@@ -56,3 +56,38 @@ Spanish now uses `es` consistently for video and caption names, art names, and l
 ## V2.5 Virtual Screening art
 
 Virtual Screening now shares Movie's required art types, ratios, highest-resolution dimensions and Axinom/syndication tags. Filenames retain `_virtual_screening_`. One-at-a-time naming supports Cover Art, Background Art and Title Treatment. Virtual Screening Episode is unchanged. NEB Standard and newly created profile copies use these requirements; existing custom profiles retain their saved requirements.
+
+## Sweet Suite integration and desktop releases
+
+Sweet Suite app ID: `nameeverythingbetter`.
+Manifest: `https://michaelbrandonfalk.github.io/NameEverythingBetter/sweet-suite-release.json`.
+This is packaging metadata, not an updater. NEB neither installs Sweet Suite nor checks for updates itself.
+
+The canonical numeric desktop version is `desktop/release.json`. Change only its `version`, then run `node desktop/sync-version.mjs`. This derives package.json, package-lock.json, Cargo.toml, Cargo.lock, tauri.conf.json and app-version.json. CI and beforeBuild reject drift. Use stable MAJOR.MINOR.PATCH; browser labels and historical branded names are not version sources.
+
+The product name is deliberately frozen at `Name Everything Better V2_5`. Tauri uses it for the NSIS uninstall key and DEB package name. Do not increment that suffix: it would create a separate installed identity. Actual installed versions come from the numeric package metadata.
+
+| Platform | Stable installed identity | Version source |
+| --- | --- | --- |
+| macOS | `com.nameeverythingbetter.desktop`; `Name Everything Better V2_5.app` | CFBundleShortVersionString and CFBundleVersion |
+| Windows | `Software\Microsoft\Windows\CurrentVersion\Uninstall\Name Everything Better V2_5`; DisplayName `Name Everything Better V2_5` | DisplayVersion and executable ProductVersion/FileVersion |
+| Linux DEB | Package `name-everything-better-v2-5`; executable `/usr/bin/name-everything-better` | DEB Version |
+| Mac portable tar.gz | `Name Everything Better V2_5.app/Contents/MacOS/name-everything-better` | Plist metadata, plus adjacent `app-version.json` |
+| Linux AppImage | AppDir `usr/bin/name-everything-better` | Adjacent AppDir `usr/bin/app-version.json` |
+
+Portable sidecars contain `appId` and the same numeric `version`. The AppImage sidecar is inside the squashfs AppDir, beside the payload executable, not beside the outer AppImage file. There is no loose portable Windows EXE release; its EXE is an NSIS installer. macOS DMG and tar.gz packages both contain the versioned app bundle. Published macOS downloads are Apple Silicon arm64; Windows EXE and Linux DEB/AppImage are x64. No Intel or universal Mac build is claimed.
+
+Published 2.5.0 has real numeric Mac and DEB metadata but lacks portable sidecars. The older PyInstaller `Name Everything Better V1_38.app` has bundle identifier/display name `Name Everything Better V1_38` and a misleading CFBundleShortVersionString of `0.0.0` (directly inspected). Do not publish that placeholder as a release version. V1 archives and the separately named NEB+PathMaker/Verso apps remain legacy downloads; they are not alternate editions of this manifest.
+
+Historical V2 releases used display names `Name Everything Better V2_0`, `V2_1`, `V2_2`, `V2_3`, `V2_4` and `V2_5`. The Mac bundle identifier stays `com.nameeverythingbetter.desktop`. Sweet Suite should recognize these display-name aliases and legacy NSIS/DEB identities derived from them (`name-everything-better-v2-0` through `name-everything-better-v2-5`). Older versioned identities may coexist. The 2.5.0-to-current Windows upgrade is explicitly tested; this integration does not uninstall separately identified historical packages.
+
+### Publish a desktop release
+
+1. Update `desktop/release.json`, run the sync script, and commit the derived files. Keep identifiers and productName unchanged.
+2. Run Build Desktop Apps (or push the matching `desktop-vX.Y.Z` tag). Build checks read native package metadata, verify portable sidecars, and test the Windows upgrade from the immutable 2.5.0 installer. All checks must pass before publishing its draft release. Never rebuild an already public version.
+3. Publish the release. Verify and publish Sweet Suite manifest runs on the published event. If a bot published the release without triggering another workflow, dispatch this workflow manually with its published desktop tag.
+4. Independent Mac, Windows and Linux jobs download the exact public files, verify metadata and architecture, and compute SHA-256. Windows installs and checks the registry/executable; Linux reads DEB metadata and extracts the AppImage. Mac reads both DMG and tar.gz bundle plists and Mach-O architecture. These are metadata checks, not an interactive Mint or Windows UX test.
+5. The publisher merges only verified tuples, preserves other platforms' latest records, checks for newer unverified public installers, and re-downloads all manifest URLs to validate final hashes. Same-version URL/hash replacement and downgrades are rejected. It commits only `sweet-suite-release.json` and `desktop/release-audits/<tag>.json`, then explicitly dispatches Pages.
+6. Confirm the live root manifest matches the committed JSON. Full package observations and tested upgrade evidence are retained in the audit JSON and workflow artifacts. A failed platform audit blocks manifest publication; never fill missing records with guessed versions or checksums.
+
+Older installer bytes, URLs, and tags are preserved. Per-record versions allow future platforms and installer formats to release independently. Existing package identities are frozen; installing a newer release over V2_5 replaces that identity rather than introducing V2_6.

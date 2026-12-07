@@ -28,6 +28,16 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Sweet Suite manifest when present
+        run: |
+          if [ -f sweet-suite-release.json ]; then
+            node desktop/sweet-suite-release.mjs validate sweet-suite-release.json
+          fi
+
       - name: Export the current default naming profile
         run: node export_default_profile.mjs
 
