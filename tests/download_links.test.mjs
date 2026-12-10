@@ -14,6 +14,7 @@ test('website buttons link directly to installer files, not a release page', () 
   for (const record of manifest.downloads) assert(html.includes(`href="${record.url}" download`));
   for (const label of ['Mac Apple Silicon (.dmg)', 'Windows (.exe)', 'Linux Mint (.deb)', 'Linux portable (.AppImage)']) assert(html.includes(label));
   assert(html.includes('not notarized by Apple'));
+  assert(html.includes('class="link-btn secondary"'));
   assert(!html.includes('releases/latest'));
   assert(!html.includes('target="_blank"'));
 });

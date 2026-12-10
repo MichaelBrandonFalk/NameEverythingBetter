@@ -19,7 +19,7 @@ export function renderDownloadLinks(manifest, reports) {
     {record: pick('linux', 'deb', ['x64']), label: 'Linux Mint (.deb)'},
     {record: pick('linux', 'appimage', ['x64']), label: 'Linux portable (.AppImage)'},
   ].filter(item => item.record);
-  const links = options.map(({record, label}, index) => `<a class="link-btn${index === 0 ? ' primary' : ''}" href="${escape(record.url)}" download>${label}</a>`).join('\n');
+  const links = options.map(({record, label}, index) => `<a class="link-btn${index === 0 ? ' primary' : ' secondary'}" href="${escape(record.url)}" download>${label}</a>`).join('\n');
   const note = receipt
     ? (receipt.observed.codeSignature.gatekeeperAccepted ? 'Downloads the installer file directly.'
       : 'Mac: signature integrity verified, but not notarized by Apple. After trying to open it, macOS may require System Settings &gt; Privacy &amp; Security &gt; Open Anyway. Only approve the app if you trust its source.')
