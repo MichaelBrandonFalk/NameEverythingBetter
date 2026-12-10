@@ -11,7 +11,7 @@ Installers are published on the [latest desktop release page](https://github.com
 - Linux portable option: download the .AppImage, allow executing it in Properties > Permissions, and launch it. Mint may need libfuse2 and libwebkit2gtk-4.1-0 installed. If the AppImage will not launch, use the DEB package.
 - macOS: download the .dmg. The V2 app has a separate versioned name from the older Mac app.
 
-These packages are not code-signed or notarized. Windows and macOS may show their normal publisher checks. Installation should follow your organization's policy. Build verification does not replace a hands-on test on your own Windows or Mint system.
+The Mac package is ad-hoc signed for bundle integrity but is not Apple-notarized. Windows installers are not publisher-signed. macOS may require per-app approval in Privacy & Security, and Windows may show publisher checks. Installation should follow your organization's policy. Build verification does not replace a hands-on test on your own Windows or Mint system.
 
 ## Profiles
 
@@ -111,3 +111,5 @@ The 2.6.0 Mac package passed metadata checks but failed strict code-signature ve
 This build is not notarized. If macOS blocks first launch and the user trusts the download, use the per-app Open Anyway action in System Settings > Privacy & Security after trying to open it. Do not disable Gatekeeper globally. Developer ID credentials and Apple notarization are still needed for a fully Apple-verified distribution.
 
 `desktop/render-download-links.mjs` generates explicit Mac DMG, Windows EXE, Linux Mint DEB and portable AppImage buttons from the verified Sweet Suite manifest. No button navigates to the GitHub release page. Mac links additionally require matching signature-verification evidence; old metadata-only receipts cannot enable them. Pages regenerates these links on every deployment. The native app links to the website for current installers rather than embedding stale installer URLs.
+
+All native 2.6.1 build and public-download audit jobs completed successfully, including the Mac signature and signed-bundle startup checks. Final public Mac downloads also passed an independent local signature audit. See `desktop/release-audits/desktop-v2.6.1.json` for package observations and exact artifact checksums. The final source suite has 42 passing tests on the local Mac.
