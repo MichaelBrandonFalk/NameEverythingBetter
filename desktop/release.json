@@ -1,7 +1,7 @@
 {
   "appId": "nameeverythingbetter",
   "name": "Name Everything Better",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "productName": "Name Everything Better V2_5",
   "identifier": "com.nameeverythingbetter.desktop",
   "debPackage": "name-everything-better-v2-5"

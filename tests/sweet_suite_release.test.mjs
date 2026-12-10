@@ -33,7 +33,9 @@ test('canonical version derives all package versions without changing installed 
   assert.equal(release.debPackage, 'name-everything-better-v2-5');
   assert.deepEqual(release, await releaseVersion());
   const config = JSON.parse(await readFile(new URL('../desktop/src-tauri/tauri.conf.json', import.meta.url)));
-  assert.equal(config.bundle.macOS.files['MacOS/app-version.json'], '../app-version.json');
+  assert.equal(config.bundle.macOS.signingIdentity, '-');
+  assert.equal(config.bundle.macOS.files['Resources/app-version.json'], '../app-version.json');
+  assert.equal(config.bundle.macOS.files['MacOS/app-version.json'], undefined);
   assert.equal(config.bundle.linux.appimage.files['usr/bin/app-version.json'], '../app-version.json');
 });
 test('numeric desktop versions reject labels, prereleases, leading zeroes and placeholders', () => {

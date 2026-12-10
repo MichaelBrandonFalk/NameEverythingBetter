@@ -41,6 +41,9 @@ jobs:
       - name: Export the current default naming profile
         run: node export_default_profile.mjs
 
+      - name: Generate direct platform installer links
+        run: node desktop/render-download-links.mjs
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

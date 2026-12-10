@@ -106,6 +106,15 @@ async function elfArch(path) {
   const arch = {62: 'x64', 183: 'arm64'}[data.readUInt16LE(18)];
   requireValue(arch, 'Unknown ELF architecture.'); return arch;
 }
+export function verifyMacSignature(app) {
+  run('codesign', ['--verify', '--deep', '--strict', '--verbose=2', app]);
+  const signature = spawnSync('codesign', ['--display', '--verbose=4', app], {encoding: 'utf8', timeout: 30000});
+  const details = signature.stderr || '';
+  requireValue(signature.status === 0 && /^Identifier=com\.nameeverythingbetter\.desktop$/m.test(details)
+    && !details.includes('Sealed Resources=none') && !details.includes('Info.plist=not bound'), 'The app bundle signature does not seal its resources and Info.plist.');
+  const assessment = spawnSync('spctl', ['--assess', '--type', 'execute', '--verbose=2', app], {encoding: 'utf8', timeout: 60000});
+  return {verified: true, type: details.includes('Signature=adhoc') ? 'ad-hoc' : 'certificate', gatekeeperAccepted: assessment.status === 0};
+}
 async function macApp(folder, version) {
   const apps = (await readdir(folder)).filter(name => name.endsWith('.app'));
   requireValue(apps.length === 1, 'Expected exactly one Mac app.');
@@ -115,8 +124,9 @@ async function macApp(folder, version) {
   const architectures = run('lipo', ['-archs', executable]).split(/\s+/).sort();
   const arch = architectures.join(' ') === 'arm64 x86_64' ? 'universal' : architectures.length === 1 ? {arm64: 'arm64', x86_64: 'x64'}[architectures[0]] : null;
   requireValue(arch, 'Unexpected Mach-O architecture.');
-  await sidecar(join(app, 'Contents/MacOS/app-version.json'), version);
-  return {arch, version: plist.CFBundleShortVersionString, bundleIdentifier: plist.CFBundleIdentifier, displayName: plist.CFBundleDisplayName, executable: `Contents/MacOS/${plist.CFBundleExecutable}`, sidecar: 'Contents/MacOS/app-version.json'};
+  await sidecar(join(app, 'Contents/Resources/app-version.json'), version);
+  const codeSignature = verifyMacSignature(app);
+  return {arch, version: plist.CFBundleShortVersionString, bundleIdentifier: plist.CFBundleIdentifier, displayName: plist.CFBundleDisplayName, executable: `Contents/MacOS/${plist.CFBundleExecutable}`, sidecar: 'Contents/Resources/app-version.json', codeSignature};
 }
 async function inspectMac(file, format, version, work) {
   const out = join(work, 'unpacked'); await mkdir(out);

@@ -16,6 +16,8 @@ for (const file of files.filter((file) => file.endsWith('.html'))) {
   let html = await readFile(new URL(file, output), 'utf8');
   html = html.replace('Browser Edition', `Desktop Edition V${release.version}`)
     .replaceAll('href="downloads/', 'href="https://michaelbrandonfalk.github.io/NameEverythingBetter/downloads/');
+  html = html.replace(/<!-- desktop-downloads:start -->[\s\S]*?<!-- desktop-downloads:end -->/g,
+    '<a class="link-btn" href="https://michaelbrandonfalk.github.io/NameEverythingBetter/#downloads">Get current installers</a>');
   if (file === 'conventions.html') html = html.replace('</body>', '<script type="module" src="desktop_bridge.mjs"></script></body>');
   await writeFile(new URL(file, output), html);
 }

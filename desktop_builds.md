@@ -72,10 +72,10 @@ The product name is deliberately frozen at `Name Everything Better V2_5`. Tauri 
 | macOS | `com.nameeverythingbetter.desktop`; `Name Everything Better V2_5.app` | CFBundleShortVersionString and CFBundleVersion |
 | Windows | `Software\Microsoft\Windows\CurrentVersion\Uninstall\Name Everything Better V2_5`; DisplayName `Name Everything Better V2_5` | DisplayVersion and executable ProductVersion/FileVersion |
 | Linux DEB | Package `name-everything-better-v2-5`; executable `/usr/bin/name-everything-better` | DEB Version |
-| Mac portable tar.gz | `Name Everything Better V2_5.app/Contents/MacOS/name-everything-better` | Plist metadata, plus adjacent `app-version.json` |
+| Mac portable tar.gz | `Name Everything Better V2_5.app/Contents/MacOS/name-everything-better` | Plist metadata, plus `Contents/Resources/app-version.json` |
 | Linux AppImage | AppDir `usr/bin/name-everything-better` | Adjacent AppDir `usr/bin/app-version.json` |
 
-Portable sidecars contain `appId` and the same numeric `version`. The AppImage sidecar is inside the squashfs AppDir, beside the payload executable, not beside the outer AppImage file. There is no loose portable Windows EXE release; its EXE is an NSIS installer. macOS DMG and tar.gz packages both contain the versioned app bundle. Published macOS downloads are Apple Silicon arm64; Windows EXE and Linux DEB/AppImage are x64. No Intel or universal Mac build is claimed.
+Portable sidecars contain `appId` and the same numeric `version`. From 2.6.1 onward the Mac sidecar lives in `Contents/Resources`, not the code-only `Contents/MacOS` directory. The AppImage sidecar is inside the squashfs AppDir, beside the payload executable, not beside the outer AppImage file. There is no loose portable Windows EXE release; its EXE is an NSIS installer. macOS DMG and tar.gz packages both contain the versioned app bundle. Published macOS downloads are Apple Silicon arm64; Windows EXE and Linux DEB/AppImage are x64. No Intel or universal Mac build is claimed.
 
 Published 2.5.0 has real numeric Mac and DEB metadata but lacks portable sidecars. The older PyInstaller `Name Everything Better V1_38.app` has bundle identifier/display name `Name Everything Better V1_38` and a misleading CFBundleShortVersionString of `0.0.0` (directly inspected). Do not publish that placeholder as a release version. V1 archives and the separately named NEB+PathMaker/Verso apps remain legacy downloads; they are not alternate editions of this manifest.
 
@@ -101,3 +101,13 @@ If a hosted runner is unavailable, the same auditor can run on an available nati
 The five final public artifacts are recorded with their filenames, URLs, hashes and observed package fields in `desktop/release-audits/desktop-v2.6.0.json`. Mac arm64 DMG and app.tar.gz metadata/sidecar checks passed in the initial native build and again against final public files on the local Mac. Final Windows x64 EXE and Linux x64 DEB/AppImage audits passed in native CI run `47935834834`; Windows installed 2.5.0, upgraded to 2.6.0 in the same registry key/directory, and verified ProductVersion/FileVersion. Linux checks ran on Ubuntu 22.04, not an interactive Mint desktop.
 
 The duplicate Mac build and final Mac CI audit stayed queued and were cancelled; their completed Windows/Linux checks were retained. Publication used the documented fallback with the successful local Mac report plus the native Windows/Linux public-audit reports. The normal published-release workflow remains configured for future native CI audits. All 39 source tests passed locally, including the Windows CRLF regression, and the corrected Windows/Linux build checks passed. All five previously published 2.5.0 digests were checked against the original downloaded files and remain unchanged.
+
+## 2.6.1 Mac signing repair and direct downloads
+
+The 2.6.0 Mac package passed metadata checks but failed strict code-signature verification: the bundle lacked a complete resource seal. Metadata checks alone did not catch this. Do not redistribute the old Mac package as a repaired build; its published bytes remain unchanged.
+
+2.6.1 explicitly enables ad-hoc bundle signing, moves the Mac version sidecar to `Contents/Resources/app-version.json`, and verifies the complete bundle with `codesign --verify --deep --strict` in both built installers and final public downloads. The audit records signature type and Gatekeeper assessment separately; a valid ad-hoc signature does not mean Apple notarization. CI also starts the signed Mac bundle and checks it remains running.
+
+This build is not notarized. If macOS blocks first launch and the user trusts the download, use the per-app Open Anyway action in System Settings > Privacy & Security after trying to open it. Do not disable Gatekeeper globally. Developer ID credentials and Apple notarization are still needed for a fully Apple-verified distribution.
+
+`desktop/render-download-links.mjs` generates explicit Mac DMG, Windows EXE, Linux Mint DEB and portable AppImage buttons from the verified Sweet Suite manifest. No button navigates to the GitHub release page. Mac links additionally require matching signature-verification evidence; old metadata-only receipts cannot enable them. Pages regenerates these links on every deployment. The native app links to the website for current installers rather than embedding stale installer URLs.

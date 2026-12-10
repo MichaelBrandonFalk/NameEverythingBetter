@@ -17,7 +17,7 @@ jobs:
           - os: ubuntu-22.04
             bundles: deb,appimage
             audit_os: linux
-          - os: macos-latest
+          - os: macos-15
             bundles: app,dmg
             audit_os: macos
     runs-on: ${{ matrix.os }}
@@ -41,7 +41,7 @@ jobs:
       - name: Verify canonical version and release tooling
         run: |
           node desktop/sync-version.mjs --check
-          node --test tests/sweet_suite_release.test.mjs
+          node --test tests/sweet_suite_release.test.mjs tests/mac_signature.test.mjs tests/download_links.test.mjs
       - name: Read app version
         id: version
         working-directory: desktop
@@ -86,6 +86,21 @@ jobs:
           WEBKIT_DISABLE_DMABUF_RENDERER=1 xvfb-run -a timeout 15s src-tauri/target/release/name-everything-better
           launch_status=$?
           test "$launch_status" -eq 124
+      - name: Mac signed bundle startup check
+        if: runner.os == 'macOS'
+        working-directory: desktop
+        run: |
+          set -e
+          app="src-tauri/target/release/bundle/macos/Name Everything Better V2_5.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          "$app/Contents/MacOS/name-everything-better" > "$RUNNER_TEMP/neb-mac-startup.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          sleep 10
+          if ! kill -0 "$pid" 2>/dev/null; then
+            cat "$RUNNER_TEMP/neb-mac-startup.log"
+            exit 1
+          fi
       - name: Windows startup check
         if: runner.os == 'Windows'
         shell: pwsh
