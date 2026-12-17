@@ -30,13 +30,13 @@ import {
   requiredArtEntries,
   requiredArtFields,
   slugify,
-} from "./neb_core.mjs?v=2026-11-12-virtual-art";
+} from "./neb_core.mjs?v=2026-12-17-numeric-hyphens";
 
-import { defaultProfile, profileType, profileFields, profileOptions, profileNebOutputs, profileArtEntries, typeLanguage, DEFAULT_PROFILE_ID } from "./naming_profiles.mjs?v=2026-11-12-virtual-art";
-import { initializeProfiles } from "./profile_settings.mjs?v=2026-11-12-virtual-art";
-import { copyText, saveText } from "./desktop_bridge.mjs?v=2026-11-12-virtual-art";
-import { batchEpisodeInputs, bindEpisodeUpload, episodeSelectionHtml, houseInputsHtml, outputRows, spreadsheetRows, verticalOutputsHtml, validateOutputRows } from "./episode_workflow.mjs?v=2026-11-12-virtual-art";
-import { downloadSpreadsheet } from "./spreadsheet_export.mjs?v=2026-11-12-virtual-art";
+import { defaultProfile, profileType, profileFields, profileOptions, profileNebOutputs, profileArtEntries, typeLanguage, DEFAULT_PROFILE_ID } from "./naming_profiles.mjs?v=2026-12-17-numeric-hyphens";
+import { initializeProfiles } from "./profile_settings.mjs?v=2026-12-17-numeric-hyphens";
+import { copyText, saveText } from "./desktop_bridge.mjs?v=2026-12-17-numeric-hyphens";
+import { batchEpisodeInputs, bindEpisodeUpload, episodeSelectionHtml, houseInputsHtml, outputRows, spreadsheetRows, verticalOutputsHtml, validateOutputRows } from "./episode_workflow.mjs?v=2026-12-17-numeric-hyphens";
+import { downloadSpreadsheet } from "./spreadsheet_export.mjs?v=2026-12-17-numeric-hyphens";
 
 let activeProfile = defaultProfile();
 
@@ -52,7 +52,7 @@ export {
   buildRequiredArtFilenames,
   defaultArtValuesForTask,
   requiredArtEntries,
-} from "./neb_core.mjs?v=2026-11-12-virtual-art";
+} from "./neb_core.mjs?v=2026-12-17-numeric-hyphens";
 
 const FIELD_CONFIG = {
   title: { label: "Title *", type: "text", full: true },

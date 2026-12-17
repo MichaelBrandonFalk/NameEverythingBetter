@@ -1,6 +1,6 @@
-import { parseArtEpisodes } from './neb_core.mjs?v=2026-11-12-virtual-art';
-import { readEpisodeFile, episodeTemplate } from './spreadsheet_input.mjs?v=2026-11-12-virtual-art';
-import { downloadSpreadsheet } from './spreadsheet_export.mjs?v=2026-11-12-virtual-art';
+import { parseArtEpisodes } from './neb_core.mjs?v=2026-12-17-numeric-hyphens';
+import { readEpisodeFile, episodeTemplate } from './spreadsheet_input.mjs?v=2026-12-17-numeric-hyphens';
+import { downloadSpreadsheet } from './spreadsheet_export.mjs?v=2026-12-17-numeric-hyphens';
 
 export function episodeInputs(values, { multiple = false, houses = {}, needsHouse = true, pathOnly = false } = {}) {
   if (!multiple) return [values];

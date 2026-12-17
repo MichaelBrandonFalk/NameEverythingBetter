@@ -4,7 +4,7 @@ import {
   NEB_SINGLE_HIDDEN_TASKS,
   NEB_TASKS,
   slugify,
-} from "./neb_core.mjs?v=2026-11-12-virtual-art";
+} from "./neb_core.mjs?v=2026-12-17-numeric-hyphens";
 
 const PATHMAKER_BUCKET = "gacm-axinom-staging";
 const FIELD_SKU = "sku";

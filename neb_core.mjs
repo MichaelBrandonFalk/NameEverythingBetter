@@ -367,6 +367,7 @@ function slugify(value, { collapseVeggieTales = false } = {}) {
   lowered = lowered.replace(/([a-z0-9])\.\.\.(?=[a-z0-9])/g, "$1_");
   lowered = lowered.replace(/[·*!.\u00a0]/g, "");
   lowered = lowered.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  lowered = lowered.replace(/([0-9])-(?=[0-9])/g, "$1");
   let slug = lowered.replace(/[^a-z0-9]+/g, "_").replace(/_+/g, "_").replace(/^_+|_+$/g, "");
   if (collapseVeggieTales) {
     slug = slug.replace("veggie_tales", "veggietales");

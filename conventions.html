@@ -230,6 +230,7 @@
             <li>Repeated underscores are collapsed to a single underscore.</li>
             <li>Accents are stripped to their base letters.</li>
             <li>Apostrophes are removed instead of becoming separators.</li>
+            <li>Hyphens directly between digits are removed: <code>3-2-1</code> becomes <code>321</code>, and <code>5-4-3-9-7 dog</code> becomes <code>54397_dog</code>. Word hyphens remain separators: <code>A-Dog-Park Story</code> becomes <code>a_dog_park_story</code>.</li>
           </ul>
         </article>
         <article class="card">

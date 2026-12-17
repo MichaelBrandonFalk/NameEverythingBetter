@@ -1,4 +1,4 @@
-import * as core from "./neb_core.mjs?v=2026-11-12-virtual-art";
+import * as core from "./neb_core.mjs?v=2026-12-17-numeric-hyphens";
 
 export const PROFILE_VERSION = 1;
 export const DEFAULT_PROFILE_ID = "neb-standard";
@@ -150,6 +150,7 @@ export function profileSlug(value, rules, domain = "art") {
   text = text.replace(/&/g, ` ${rules.ampersand} `).replace(/@/g, ` ${rules.at} `);
   if (rules.plus === "context") text = text.replace(/\s+\+\s+/g, " and ").replace(/\+/g, " plus ");
   else text = text.replace(/\+/g, ` ${rules.plus} `);
+  text = text.replace(/([0-9])-(?=[0-9])/g, "$1");
   text = text.replace(/([\p{L}\p{N}])\.\.\.(?=[\p{L}\p{N}])/gu, "$1 ")
     .replace(/[\u00b7*!.\u00a0]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/ +/g, rules.separator);
   if (rules.titleCase === "lower") text = text.toLowerCase();

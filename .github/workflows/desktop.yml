@@ -37,7 +37,7 @@ jobs:
         working-directory: desktop
         run: npm ci
       - name: Test naming and spreadsheet rules
-        run: node --test tests/naming_profiles.test.mjs tests/vertical_episodes.test.mjs tests/profile_rules_text.test.mjs tests/channel_configuration.test.mjs tests/default_profile_export.test.mjs tests/spanish_language_code.test.mjs tests/virtual_screening_art.test.mjs
+        run: node --test tests/naming_profiles.test.mjs tests/vertical_episodes.test.mjs tests/profile_rules_text.test.mjs tests/channel_configuration.test.mjs tests/default_profile_export.test.mjs tests/spanish_language_code.test.mjs tests/virtual_screening_art.test.mjs tests/numeric_hyphens.test.mjs
       - name: Verify canonical version and release tooling
         run: |
           node desktop/sync-version.mjs --check
@@ -66,7 +66,7 @@ jobs:
           projectPath: desktop
           tagName: desktop-v${{ steps.version.outputs.version }}
           releaseName: Name Everything Better V${{ steps.version.outputs.version }}
-          releaseBody: 'Virtual Screening art now matches Movie requirements with screening-specific names and delivery tags. Unified Spanish language code es for video, captions, art and paths; LAS house IDs unchanged. MOV Channel Configuration (stereo, surround, stems and multichannel), saved profile rules exports, vertical episodes, Excel/CSV input, episode spreadsheets, naming profiles, and PathMaker. Windows installer, Linux Mint DEB/AppImage, and macOS app. See desktop_builds.md for installation.'
+          releaseBody: 'Title cleanup now removes hyphens directly between digits: 3-2-1 becomes 321 and 5-4-3-9-7 dog becomes 54397_dog. Word hyphens still separate words. Applied to Movies and Captions, Art, PathMaker and custom naming profiles. Episode selection ranges remain unchanged. Includes Windows installer, Linux Mint DEB/AppImage and ad-hoc-signed macOS DMG. See desktop_builds.md for installation.'
           releaseDraft: true
           prerelease: false
           args: --bundles ${{ matrix.bundles }}

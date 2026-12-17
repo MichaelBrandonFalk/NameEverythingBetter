@@ -1,8 +1,8 @@
 import {
   DEFAULT_PROFILE_ID, profileNebOutputs, profileArtEntries, profileOptions, typeLanguage,
-} from './naming_profiles.mjs?v=2026-11-12-virtual-art';
-import { CHANNEL_CONFIGURATION_SLUGS, ART_TASK_DEFAULT_OVERRIDES, EXTRA_USAGE_TO_PREFIX, PLUS_WARNING_MESSAGE, slugify } from './neb_core.mjs?v=2026-11-12-virtual-art';
-import { saveText } from './desktop_bridge.mjs?v=2026-11-12-virtual-art';
+} from './naming_profiles.mjs?v=2026-12-17-numeric-hyphens';
+import { CHANNEL_CONFIGURATION_SLUGS, ART_TASK_DEFAULT_OVERRIDES, EXTRA_USAGE_TO_PREFIX, PLUS_WARNING_MESSAGE, slugify } from './neb_core.mjs?v=2026-12-17-numeric-hyphens';
+import { saveText } from './desktop_bridge.mjs?v=2026-12-17-numeric-hyphens';
 
 const RECIPE_LABELS = {
   filename: 'Video filename', eng: 'English caption', las: 'Spanish caption', reference: 'External reference',
@@ -132,6 +132,7 @@ export function buildProfileRulesText(profile) {
     bullet(`& becomes "${rules.ampersand}"; @ becomes "${rules.at}".`),
     bullet(rules.plus==='context'?'A + with spaces on both sides becomes "and"; other + symbols become "plus".':'Every + becomes "'+rules.plus+'".'),
     bullet(`Exactly three dots between adjacent ${standard?'ASCII letters':'letters'}/numbers become a word boundary. Other periods, middle dots, asterisks and exclamation marks are removed. Nonbreaking spaces are removed.`),
+    bullet('Hyphens directly between digits are removed: 3-2-1 becomes 321; 5-4-3-9-7 dog becomes 54397_dog with underscore separators. Hyphens between words remain word boundaries.'),
     bullet(`Remaining punctuation and symbol runs become one ${separator}. Repeated word separators collapse.`),
     bullet(standard?'Standard title slugs retain ASCII letters a-z and digits 0-9 after accent cleanup.':'Free-text fields can retain letters and numbers from other alphabets. Dropdown choices keep their configured values.'),
     bullet('Video title cleanup also combines the first "Veggie Tales" phrase into "veggietales".'),
